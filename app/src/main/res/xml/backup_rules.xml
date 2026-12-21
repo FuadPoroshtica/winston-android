@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Only the settings file is backed up: with an include list, everything else (the cache database, shared preferences)
+  is left out. Credentials live in noBackupFilesDir and are encrypted with a device-bound key, so they never are.
+-->
+<full-backup-content>
+    <include domain="file" path="datastore/winston_settings.json" />
+</full-backup-content>
