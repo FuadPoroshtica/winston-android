@@ -42,7 +42,9 @@ There is no device-specific code: the hinge and postures come from Jetpack Windo
 ./gradlew :app:installDebug             # build and install on a connected device or emulator
 ```
 
-Debug builds use the application id `lo.cafe.winston.debug`, so they can sit next to a release build. Release builds (`./gradlew :app:assembleRelease`) are minified with R8 and signed with the debug key so they install locally. Replace that signing config with your own before publishing (keystores and `release-signing.properties` are ignored by git).
+Debug builds use the application id `lo.cafe.winston.debug`, so they can sit next to a release build. Release builds (`./gradlew :app:assembleRelease`) are minified with R8. They're signed with the key described in a `release-signing.properties` file in the project root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), or with the debug key when that file is missing. Keystores and `release-signing.properties` are ignored by git.
+
+Prebuilt APKs are on the [releases page](https://github.com/FuadPoroshtica/winston-android/releases).
 
 ## Signing in with your own Reddit API key
 
@@ -52,7 +54,7 @@ Like the iOS app, Winston uses your own Reddit API app, so requests count agains
 2. Choose **installed app**, and set the redirect URI to `winstonapp://auth-success`.
 3. Copy the app id (shown under the app's name) into Winston's onboarding, or Settings → Credentials, then sign in.
 
-A **web app** works too: also paste its secret. Reddit has been tightening access to its API, so creating a new app may need approval from Reddit first.
+A **web app** works too: also paste its secret. An app you already have works as well: set its redirect URI to `winstonapp://auth-success`. Reddit currently refuses to create new API apps for many accounts ("Max clients have been reached"), so an existing app may be your only option.
 
 ## Running without a Reddit account
 
